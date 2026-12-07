@@ -79,4 +79,4 @@ Frontend URL: `http://localhost:4200`
 
 ## Developer
 
-Developed as a Human Resource Management System project.
+Developed by dineshkumarbist
