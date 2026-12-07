@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Employees</h3>
+  <a class="btn btn-primary" routerLink="/employees/new">+ Add employee</a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<div class="row g-2 mb-3">
+  <div class="col-md-8">
+    <input
+      class="form-control"
+      placeholder="Search by code, name, email or designation"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)" />
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="">All statuses</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+  </div>
+</div>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of filtered(); track e.employeeId) {
+          <tr>
+            <td class="code">{{ e.employeeCode }}</td>
+            <td>
+              <span class="who">
+                <span [class]="'avatar c' + ((e.employeeId ?? 0) % 5)">{{ e.firstName.charAt(0) }}{{ e.lastName.charAt(0) }}</span>
+                {{ e.firstName }} {{ e.lastName }}
+              </span>
+            </td>
+            <td>{{ e.designation }}</td>
+            <td>{{ deptNames().get(e.departmentId) ?? '-' }}</td>
+            <td><app-status-badge [status]="e.status" /></td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-info me-1" [routerLink]="['/employees', e.employeeId]">View</a>
+              <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/employees', e.employeeId, 'edit']">Edit</a>
+              @if (e.status === 'Active') {
+                <button class="btn btn-sm btn-outline-danger" (click)="toDeactivate.set(e)">Deactivate</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="text-center">No employees found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (toDeactivate(); as e) {
+  <app-confirm-dialog
+    title="Deactivate employee"
+    [message]="'Mark ' + e.firstName + ' ' + e.lastName + ' as Inactive? Their leave and attendance history is kept.'"
+    confirmText="Deactivate"
+    (confirmed)="confirmDeactivate()"
+    (cancelled)="toDeactivate.set(null)" />
+}

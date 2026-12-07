@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Departments</h3>
+  <a class="btn btn-primary" routerLink="/departments/new">+ Add Department</a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<input
+  class="form-control mb-3"
+  placeholder="Search by code, name or location"
+  [ngModel]="search()"
+  (ngModelChange)="search.set($event)" />
+
+@if (selected(); as d) {
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">
+        {{ d.departmentName }}
+        <app-status-badge [status]="d.active ? 'Active' : 'Inactive'" />
+      </h5>
+      <p class="mb-1"><strong>Code:</strong> {{ d.departmentCode }}</p>
+      <p class="mb-2"><strong>Location:</strong> {{ d.location }}</p>
+      <button class="btn btn-sm btn-outline-secondary" (click)="selected.set(null)">Close</button>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of filtered(); track d.departmentId) {
+        <tr>
+          <td>{{ d.departmentCode }}</td>
+          <td>{{ d.departmentName }}</td>
+          <td>{{ d.location }}</td>
+          <td><app-status-badge [status]="d.active ? 'Active' : 'Inactive'" /></td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-info me-1" (click)="selected.set(d)">View</button>
+            <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/departments', d.departmentId, 'edit']">Edit</a>
+            <button class="btn btn-sm btn-outline-danger" (click)="toDelete.set(d)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5" class="text-center">No departments found.</td></tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (toDelete(); as d) {
+  <app-confirm-dialog
+    title="Delete department"
+    [message]="'Delete ' + d.departmentName + '? This cannot be undone.'"
+    confirmText="Delete"
+    (confirmed)="confirmDelete()"
+    (cancelled)="toDelete.set(null)" />
+}

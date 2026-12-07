@@ -1,0 +1,26 @@
+:host {
+  --page: var(--purple);
+}
+
+/* Summary chips */
+.d-flex.flex-wrap > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-flex.flex-wrap > span.text-muted {
+  padding-left: 1rem;
+  font-weight: 600;
+}
+
+form.card > div:last-child {
+  margin-top: 0.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}

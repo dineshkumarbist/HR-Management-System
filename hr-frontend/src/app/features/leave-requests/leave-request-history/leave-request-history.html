@@ -1,0 +1,97 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Leave History</h3>
+  <a class="btn btn-primary" routerLink="/leave-requests/new">+ New Request</a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+
+<div class="row g-2 mb-3">
+  <div class="col-md-6">
+    <select class="form-select" [ngModel]="employeeFilter()" (ngModelChange)="employeeFilter.set($event)">
+      <option [ngValue]="0">All employees</option>
+      @for (e of employees(); track e.employeeId) {
+        <option [ngValue]="e.employeeId">{{ e.employeeCode }} - {{ e.firstName }} {{ e.lastName }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-md-6">
+    <select class="form-select" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="">All statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+  </div>
+</div>
+
+@if (selected(); as r) {
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">
+        {{ employeeName(r.employeeId) }}
+        <app-status-badge [status]="r.status" />
+      </h5>
+      <p class="mb-1"><strong>Leave type:</strong> {{ leaveTypeName(r.leaveTypeId) }}</p>
+      <p class="mb-1"><strong>Period:</strong> {{ r.fromDate }} to {{ r.toDate }} ({{ r.totalDays }} days)</p>
+      <p class="mb-1"><strong>Reason:</strong> {{ r.reason }}</p>
+      <p class="mb-1"><strong>Reviewed by:</strong> {{ r.reviewedBy || '-' }}</p>
+      <p class="mb-2"><strong>Review remarks:</strong> {{ r.reviewRemarks || '-' }}</p>
+      <button class="btn btn-sm btn-outline-secondary" (click)="selected.set(null)">Close</button>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Leave Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of filtered(); track r.leaveRequestId) {
+          <tr>
+            <td>{{ employeeName(r.employeeId) }}</td>
+            <td>{{ leaveTypeName(r.leaveTypeId) }}</td>
+            <td>{{ r.fromDate }}</td>
+            <td>{{ r.toDate }}</td>
+            <td>{{ r.totalDays }}</td>
+            <td><app-status-badge [status]="r.status" /></td>
+            <td class="text-end text-nowrap">
+              <button class="btn btn-sm btn-outline-info me-1" (click)="selected.set(r)">View</button>
+              @if (r.status === 'Pending' || r.status === 'Approved') {
+                <button class="btn btn-sm btn-outline-danger" (click)="toCancel.set(r)">Cancel</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="text-center">No leave requests found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (toCancel(); as r) {
+  <app-confirm-dialog
+    title="Cancel leave request"
+    [message]="'Cancel the request for ' + employeeName(r.employeeId) + ' (' + r.fromDate + ' to ' + r.toDate + ')?'"
+    confirmText="Cancel request"
+    (confirmed)="confirmCancel()"
+    (cancelled)="toCancel.set(null)" />
+}

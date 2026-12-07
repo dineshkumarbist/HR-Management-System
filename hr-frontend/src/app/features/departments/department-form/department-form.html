@@ -1,0 +1,40 @@
+<h3>{{ id ? 'Edit Department' : 'Add Department' }}</h3>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" class="card card-body" novalidate>
+  <div class="mb-3">
+    <label class="form-label" for="code">Department Code *</label>
+    <input id="code" class="form-control" formControlName="departmentCode"
+           [class.is-invalid]="fieldError('departmentCode')" />
+    <div class="invalid-feedback">{{ fieldError('departmentCode') }}</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="name">Department Name *</label>
+    <input id="name" class="form-control" formControlName="departmentName"
+           [class.is-invalid]="fieldError('departmentName')" />
+    <div class="invalid-feedback">{{ fieldError('departmentName') }}</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="location">Location *</label>
+    <input id="location" class="form-control" formControlName="location"
+           [class.is-invalid]="fieldError('location')" />
+    <div class="invalid-feedback">{{ fieldError('location') }}</div>
+  </div>
+
+  <div class="form-check mb-3">
+    <input id="active" class="form-check-input" type="checkbox" formControlName="active" />
+    <label class="form-check-label" for="active">Active (untick to deactivate)</label>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-primary me-2" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save' }}
+    </button>
+    <a class="btn btn-outline-secondary" routerLink="/departments">Cancel</a>
+  </div>
+</form>

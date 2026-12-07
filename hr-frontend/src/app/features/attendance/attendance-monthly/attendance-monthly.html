@@ -1,0 +1,93 @@
+<h3>Monthly Attendance</h3>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label class="form-label" for="employee">Employee</label>
+      <select id="employee" class="form-select" [ngModel]="employeeId()" (ngModelChange)="employeeId.set($event)">
+        <option [ngValue]="0">-- Select employee --</option>
+        @for (e of employees(); track e.employeeId) {
+          <option [ngValue]="e.employeeId">{{ e.employeeCode }} - {{ e.firstName }} {{ e.lastName }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="month">Month</label>
+      <input id="month" type="month" class="form-control" [ngModel]="month()" (ngModelChange)="month.set($event)" />
+    </div>
+  </div>
+
+  @if (!employee()) {
+    <div class="alert alert-info">Select an employee and a month to see the attendance and leave history.</div>
+  } @else {
+    <h5>{{ employee()!.firstName }} {{ employee()!.lastName }} - {{ month() }}</h5>
+
+    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+      @for (s of summary(); track s.status) {
+        <span><app-status-badge [status]="s.status" /> {{ s.count }}</span>
+      }
+      <span class="text-muted">Total records: {{ monthAttendance().length }}</span>
+    </div>
+
+    <div class="table-responsive mb-4">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of monthAttendance(); track a.attendanceId) {
+            <tr>
+              <td>{{ a.attendanceDate }}</td>
+              <td><app-status-badge [status]="a.attendanceStatus" /></td>
+              <td>{{ a.checkIn ? a.checkIn.slice(0, 5) : '-' }}</td>
+              <td>{{ a.checkOut ? a.checkOut.slice(0, 5) : '-' }}</td>
+              <td>{{ a.remarks || '-' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center">No attendance records for this month.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h5>Leave requests overlapping this month</h5>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Leave Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Days</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of monthLeaves(); track l.leaveRequestId) {
+            <tr>
+              <td>{{ leaveTypeName(l.leaveTypeId) }}</td>
+              <td>{{ l.fromDate }}</td>
+              <td>{{ l.toDate }}</td>
+              <td>{{ l.totalDays }}</td>
+              <td><app-status-badge [status]="l.status" /></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center">No leave requests in this month.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

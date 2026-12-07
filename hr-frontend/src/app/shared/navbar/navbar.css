@@ -1,0 +1,324 @@
+:host {
+  display: block;
+}
+
+/* ---------- Desktop sidebar ---------- */
+.side {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  height: 100vh;
+  padding: 1.5rem 1rem 1.2rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--card);
+  scrollbar-width: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+  padding: 0 0.4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #fff;
+}
+
+.mark {
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.brand:hover .mark {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.brand-text small {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.burger,
+.scrim {
+  display: none;
+}
+
+.menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.group {
+  margin-bottom: 1.1rem;
+}
+
+.group-label {
+  margin: 0 0 0.35rem;
+  padding: 0 0.85rem;
+  color: #8f8f8f;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---------- Links ---------- */
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2px;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+  border-radius: 999px;
+  color: #d4d4d4;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.link:hover {
+  background: var(--card-hi);
+  color: #fff;
+}
+
+.ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--c, #fff);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.link:hover .ico {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.ico svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Active page: filled icon disc, brighter row and an edge marker in the page colour */
+.link.active {
+  background: var(--card-hi);
+  color: #fff;
+}
+
+.link.active .ico {
+  background: var(--c);
+  color: var(--ink);
+}
+
+.link.active::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1rem;
+  width: 6px;
+  height: 28px;
+  border-radius: 0 6px 6px 0;
+  background: var(--c);
+  transform: translateY(-50%);
+}
+
+/* Decorative shapes at the bottom of the sidebar */
+.art {
+  position: relative;
+  flex: none;
+  height: 110px;
+  margin-top: auto;
+}
+
+.art span {
+  position: absolute;
+  bottom: 0;
+}
+
+.a1 {
+  left: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+.a2 {
+  left: 70px;
+  width: 78px;
+  height: 39px;
+  border-radius: 78px 78px 0 0;
+  background: var(--lime);
+}
+
+.a3 {
+  left: 150px;
+  width: 70px;
+  height: 70px;
+  border-radius: 70px 0 0 0;
+  background: var(--pink);
+}
+
+/* ---------- Tablet: icon rail ---------- */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .side {
+    width: 88px;
+    padding-inline: 0.75rem;
+  }
+
+  .head {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brand-text,
+  .group-label,
+  .label,
+  .art {
+    display: none;
+  }
+
+  .link {
+    justify-content: center;
+    padding: 0.3rem;
+  }
+
+  .link.active::before {
+    left: -0.75rem;
+  }
+
+  .group + .group {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Mobile: top bar + slide-in drawer ---------- */
+@media (max-width: 767.98px) {
+  :host {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+  }
+
+  .side {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 0.7rem 1rem;
+    overflow: visible;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .burger {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lime);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .burger:active {
+    transform: scale(0.94);
+  }
+
+  .burger span {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+  }
+
+  .burger span:nth-child(1) { top: 15px; }
+  .burger span:nth-child(2) { top: 22px; }
+  .burger span:nth-child(3) { top: 29px; }
+
+  .burger.open span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .scrim.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: min(310px, 86vw);
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+    background: var(--card);
+    visibility: hidden;
+    transform: translateX(-102%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.3s;
+  }
+
+  .menu.open {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}

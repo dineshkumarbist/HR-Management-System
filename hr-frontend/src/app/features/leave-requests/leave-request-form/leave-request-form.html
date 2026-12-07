@@ -1,0 +1,68 @@
+<h3>New Leave Request</h3>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" class="card card-body" novalidate>
+  <div class="row">
+    <div class="col-md-4">
+      <label class="form-label" for="employee">Employee *</label>
+      <select id="employee" class="form-select" formControlName="employeeId"
+              [class.is-invalid]="fieldError('employeeId')">
+        <option [ngValue]="0">-- Select employee --</option>
+        @for (e of employees(); track e.employeeId) {
+          <option [ngValue]="e.employeeId">{{ e.employeeCode }} - {{ e.firstName }} {{ e.lastName }}</option>
+        }
+      </select>
+      <div class="invalid-feedback">{{ fieldError('employeeId') }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="leaveType">Leave Type *</label>
+      <select id="leaveType" class="form-select" formControlName="leaveTypeId"
+              [class.is-invalid]="fieldError('leaveTypeId')">
+        <option [ngValue]="0">-- Select leave type --</option>
+        @for (t of leaveTypes(); track t.leaveTypeId) {
+          <option [ngValue]="t.leaveTypeId">{{ t.leaveName }} ({{ t.annualQuota }} days/year)</option>
+        }
+      </select>
+      <div class="invalid-feedback">{{ fieldError('leaveTypeId') }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Requested Days (preview)</label>
+      <div class="days-box" title="Preview only. The server calculates the saved value.">
+        {{ requestedDays() }} {{ requestedDays() === 1 ? 'day' : 'days' }}
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label" for="fromDate">From Date *</label>
+      <input id="fromDate" type="date" class="form-control" formControlName="fromDate"
+             [class.is-invalid]="fieldError('fromDate')" />
+      <div class="invalid-feedback">{{ fieldError('fromDate') }}</div>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label" for="toDate">To Date *</label>
+      <input id="toDate" type="date" class="form-control" formControlName="toDate"
+             [class.is-invalid]="fieldError('toDate')" />
+      <div class="invalid-feedback">{{ fieldError('toDate') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="reason">Reason *</label>
+      <textarea id="reason" rows="2" class="form-control" formControlName="reason"
+                [class.is-invalid]="fieldError('reason')"></textarea>
+      <div class="invalid-feedback">{{ fieldError('reason') }}</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary" [disabled]="saving()">
+      {{ saving() ? 'Submitting...' : 'Submit Request' }}
+    </button>
+    <a class="btn btn-outline-secondary" routerLink="/leave-requests/history">Cancel</a>
+  </div>
+</form>

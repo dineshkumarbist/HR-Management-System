@@ -1,0 +1,96 @@
+<h3>Leave Review Queue</h3>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  <p class="text-muted">{{ pending().length }} pending request(s), earliest start date first.</p>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Leave Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Reason</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of pending(); track r.leaveRequestId) {
+          <tr>
+            <td>{{ employeeName(r.employeeId) }}</td>
+            <td>{{ leaveTypeName(r.leaveTypeId) }}</td>
+            <td>{{ r.fromDate }}</td>
+            <td>{{ r.toDate }}</td>
+            <td>{{ r.totalDays }}</td>
+            <td>{{ r.reason }}</td>
+            <td class="text-end text-nowrap">
+              <button class="btn btn-sm btn-success me-1" (click)="startReview(r, 'Approved')">Approve</button>
+              <button class="btn btn-sm btn-danger" (click)="startReview(r, 'Rejected')">Reject</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="text-center">No pending requests.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (reviewing(); as r) {
+  <div class="modal d-block" tabindex="-1" style="background: rgba(0, 0, 0, 0.5)">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ r.decision === 'Approved' ? 'Approve' : 'Reject' }} leave request
+          </h5>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3">
+            <strong>{{ employeeName(r.request.employeeId) }}</strong>:
+            {{ leaveTypeName(r.request.leaveTypeId) }},
+            {{ r.request.fromDate }} to {{ r.request.toDate }}
+            ({{ r.request.totalDays }} days)
+          </p>
+
+          @if (reviewError()) {
+            <div class="alert alert-danger py-2">{{ reviewError() }}</div>
+          }
+
+          <div class="mb-3">
+            <label class="form-label" for="reviewedBy">Reviewed by *</label>
+            <input id="reviewedBy" class="form-control"
+                   [ngModel]="reviewedBy()" (ngModelChange)="reviewedBy.set($event)" />
+          </div>
+
+          <div>
+            <label class="form-label" for="remarks">
+              Remarks {{ r.decision === 'Rejected' ? '*' : '(optional)' }}
+            </label>
+            <textarea id="remarks" rows="3" class="form-control"
+                      [ngModel]="remarks()" (ngModelChange)="remarks.set($event)"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeReview()" [disabled]="saving()">Cancel</button>
+          <button type="button" class="btn"
+                  [class.btn-success]="r.decision === 'Approved'"
+                  [class.btn-danger]="r.decision === 'Rejected'"
+                  [disabled]="saving()" (click)="submitReview()">
+            {{ saving() ? 'Saving...' : (r.decision === 'Approved' ? 'Approve' : 'Reject') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

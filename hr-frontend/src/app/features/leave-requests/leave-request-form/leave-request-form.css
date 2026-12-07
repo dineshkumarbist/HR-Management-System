@@ -1,0 +1,70 @@
+:host {
+  --page: var(--lime);
+}
+
+/* Compact so the whole form fits on one screen */
+h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.alert,
+form.card {
+  max-width: 1100px;
+}
+
+.alert {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 1rem;
+}
+
+form.card {
+  padding: 1.6rem 1.4rem 1.1rem;
+}
+
+form.card::before {
+  height: 6px;
+}
+
+.row {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 0.8rem;
+}
+
+.form-label {
+  margin-bottom: 0.3rem;
+}
+
+.form-control,
+.form-select {
+  padding-block: 0.5rem;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Calculated days read-out, same height as the inputs */
+.days-box {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--lime);
+  border-radius: 16px;
+  background: rgba(193, 248, 60, 0.1);
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: help;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}

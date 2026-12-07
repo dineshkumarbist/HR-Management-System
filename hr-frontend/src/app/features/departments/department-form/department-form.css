@@ -1,0 +1,23 @@
+.alert,
+form.card {
+  max-width: 680px;
+}
+
+/* Active checkbox row */
+.form-check {
+  padding: 0.8rem 1rem 0.8rem 2.6rem;
+  border: 1px dashed rgba(130, 160, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(130, 160, 255, 0.04);
+}
+
+.form-check-label {
+  color: #c9d6f5;
+  font-size: 0.9rem;
+}
+
+form.card > div:last-child {
+  margin-top: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(130, 160, 255, 0.12);
+}

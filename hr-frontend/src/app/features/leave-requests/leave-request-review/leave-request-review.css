@@ -1,0 +1,30 @@
+:host {
+  --page: var(--coral);
+}
+
+/* Queue counter */
+p.text-muted {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  color: #ffb39e !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Reason column: let long text wrap */
+tbody td:nth-child(6) {
+  min-width: 200px;
+  overflow-wrap: anywhere;
+  color: #d4d4d4;
+}
+
+.modal-body .alert {
+  margin-bottom: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}

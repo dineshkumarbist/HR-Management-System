@@ -1,0 +1,8 @@
+:host {
+  --page: var(--purple);
+}
+
+.code {
+  color: #cf9bff;
+  font-weight: 700;
+}

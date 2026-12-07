@@ -1,0 +1,87 @@
+<h3>{{ id ? 'Edit Employee' : 'Add Employee' }}</h3>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" class="card card-body" novalidate>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="code">Employee Code *</label>
+      <input id="code" class="form-control" formControlName="employeeCode"
+             [class.is-invalid]="fieldError('employeeCode')" />
+      <div class="invalid-feedback">{{ fieldError('employeeCode') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="designation">Designation *</label>
+      <input id="designation" class="form-control" formControlName="designation"
+             [class.is-invalid]="fieldError('designation')" />
+      <div class="invalid-feedback">{{ fieldError('designation') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="firstName">First Name *</label>
+      <input id="firstName" class="form-control" formControlName="firstName"
+             [class.is-invalid]="fieldError('firstName')" />
+      <div class="invalid-feedback">{{ fieldError('firstName') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="lastName">Last Name *</label>
+      <input id="lastName" class="form-control" formControlName="lastName"
+             [class.is-invalid]="fieldError('lastName')" />
+      <div class="invalid-feedback">{{ fieldError('lastName') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="email">Email *</label>
+      <input id="email" type="email" class="form-control" formControlName="email"
+             [class.is-invalid]="fieldError('email')" />
+      <div class="invalid-feedback">{{ fieldError('email') }}</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="phone">Phone *</label>
+      <input id="phone" class="form-control" formControlName="phone"
+             [class.is-invalid]="fieldError('phone')" />
+      <div class="invalid-feedback">{{ fieldError('phone') }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="joiningDate">Joining Date *</label>
+      <input id="joiningDate" type="date" class="form-control" formControlName="joiningDate"
+             [class.is-invalid]="fieldError('joiningDate')" />
+      <div class="invalid-feedback">{{ fieldError('joiningDate') }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="department">Department *</label>
+      <select id="department" class="form-select" formControlName="departmentId"
+              [class.is-invalid]="fieldError('departmentId')">
+        <option [ngValue]="0">-- Select department --</option>
+        @for (d of departments(); track d.departmentId) {
+          <option [ngValue]="d.departmentId">
+            {{ d.departmentName }}{{ d.active ? '' : ' (inactive)' }}
+          </option>
+        }
+      </select>
+      <div class="invalid-feedback">{{ fieldError('departmentId') }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="status">Status *</label>
+      <select id="status" class="form-select" formControlName="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary me-2" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save' }}
+    </button>
+    <a class="btn btn-outline-secondary" routerLink="/employees">Cancel</a>
+  </div>
+</form>

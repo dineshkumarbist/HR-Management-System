@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Employee</h3>
+  <a class="btn btn-outline-secondary" routerLink="/employees">Back to list</a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (employee(); as e) {
+  <section class="profile">
+    <div class="profile-main">
+      <span [class]="'avatar xl c' + ((e.employeeId ?? 0) % 5)">{{ e.firstName.charAt(0) }}{{ e.lastName.charAt(0) }}</span>
+      <div>
+        <h2 class="name">{{ e.firstName }} {{ e.lastName }}</h2>
+        <p class="role">{{ e.designation }} in {{ departmentName() }}</p>
+        <app-status-badge [status]="e.status" />
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Employee code</dt><dd>{{ e.employeeCode }}</dd></div>
+      <div><dt>Email</dt><dd>{{ e.email }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ e.phone }}</dd></div>
+      <div><dt>Joined</dt><dd>{{ e.joiningDate }}</dd></div>
+    </dl>
+
+    <a class="btn btn-dark edit" [routerLink]="['/employees', e.employeeId, 'edit']">Edit profile</a>
+  </section>
+
+  <h5>Leave balance for {{ year }}</h5>
+  <div class="balances">
+    @for (b of balances(); track b.name) {
+      <article class="balance">
+        <div class="b-top">
+          <span class="b-name"><span class="dot" [style.background]="b.color"></span>{{ b.name }}</span>
+          <span class="b-left"><b>{{ b.left }}</b> left</span>
+        </div>
+        <div class="bar"><span [style.width.%]="b.pct" [style.background]="b.color"></span></div>
+        <small>{{ b.used }} of {{ b.quota }} days used</small>
+      </article>
+    } @empty {
+      <p class="text-muted">No active leave types yet.</p>
+    }
+  </div>
+
+  <h5>Leave history</h5>
+  <div class="table-responsive mb-4">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Leave type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Status</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of leaves(); track l.leaveRequestId) {
+          <tr>
+            <td>{{ leaveTypeName(l.leaveTypeId) }}</td>
+            <td>{{ l.fromDate }}</td>
+            <td>{{ l.toDate }}</td>
+            <td>{{ l.totalDays }}</td>
+            <td><app-status-badge [status]="l.status" /></td>
+            <td>{{ l.reviewRemarks || '-' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="text-center">No leave requests.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h5>Recent attendance (latest 10)</h5>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of attendance(); track a.attendanceId) {
+          <tr>
+            <td>{{ a.attendanceDate }}</td>
+            <td>{{ a.checkIn || '-' }}</td>
+            <td>{{ a.checkOut || '-' }}</td>
+            <td><app-status-badge [status]="a.attendanceStatus" /></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="text-center">No attendance records.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

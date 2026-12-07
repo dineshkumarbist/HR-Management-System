@@ -1,0 +1,39 @@
+:host {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Solid colour pills: green approved, orange pending, red rejected */
+:host .badge {
+  --c: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background: var(--c) !important;
+  color: #121212 !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:host .badge::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+:host .badge.bg-success { --c: #c1f83c; }
+:host .badge.bg-warning { --c: #ff7954; }
+:host .badge.bg-danger { --c: #ff3b3b; }
+:host .badge.bg-info { --c: #38bdf8; }
+:host .badge.bg-primary { --c: #a855f7; }
+
+:host .badge.bg-secondary {
+  --c: #3a3a3a;
+  color: #e6e6e6 !important;
+}

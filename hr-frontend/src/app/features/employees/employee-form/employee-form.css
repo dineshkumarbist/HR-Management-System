@@ -1,0 +1,14 @@
+:host {
+  --page: var(--purple);
+}
+
+.alert,
+form.card {
+  max-width: 940px;
+}
+
+form.card > div:last-child {
+  margin-top: 0.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}

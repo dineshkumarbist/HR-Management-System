@@ -1,0 +1,32 @@
+:host {
+  --page: var(--pink);
+}
+
+.alert,
+form.card {
+  max-width: 720px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+}
+
+.form-check .form-check-input {
+  float: none;
+  margin: 0;
+}
+
+form.card > div:last-child {
+  margin-top: 0.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
